@@ -1,5 +1,10 @@
 ---
-layout: research
-title: research
+layout: null
 permalink: /research/
 ---
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Redirecting…</title>
+<link rel="canonical" href="/">
+<meta http-equiv="refresh" content="0; url=/">
+<a href="/">Moved to the home page.</a>
