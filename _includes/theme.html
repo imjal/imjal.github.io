@@ -1,0 +1,27 @@
+<script>
+    /* Light by default; dark only when the visitor picks it with the toggle. */
+    (function () {
+        var t = null;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+        document.addEventListener('DOMContentLoaded', function () {
+            var btns = document.querySelectorAll('.theme-toggle');
+            function sync() {
+                var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+                btns.forEach(function (b) {
+                    b.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+                    b.setAttribute('aria-pressed', dark ? 'true' : 'false');
+                });
+            }
+            btns.forEach(function (b) {
+                b.addEventListener('click', function () {
+                    var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                    document.documentElement.setAttribute('data-theme', next);
+                    try { localStorage.setItem('theme', next); } catch (e) {}
+                    sync();
+                });
+            });
+            sync();
+        });
+    })();
+</script>

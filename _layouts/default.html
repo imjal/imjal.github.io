@@ -8,6 +8,7 @@
                 <a href="/">Home</a>
                 <a href="/gallery/"{% if page.url == '/gallery/' or page.tag == 'photography' %} aria-current="page"{% endif %}>Photos</a>
                 <a href="https://imjal.substack.com/">Blog</a>
+                {% include theme-toggle.html %}
             </nav>
         </header>
         <main class="site-main">
